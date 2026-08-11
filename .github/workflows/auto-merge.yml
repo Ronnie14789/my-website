@@ -1,0 +1,23 @@
+name: Enable Auto-merge for PRs
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled, ready_for_review]
+
+permissions:
+  pull-requests: write
+  contents: read
+  checks: read
+
+jobs:
+  enable-auto-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable GitHub Auto-merge for this PR
+        uses: peter-evans/enable-pull-request-automerge@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          merge_method: merge
+          # allow_maintainer_modifications allows the action to enable auto-merge
+          # even when maintainers can modify the PR. It does not bypass branch protection.
+          allow_maintainer_modifications: true
