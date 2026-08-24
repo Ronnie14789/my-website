@@ -18,7 +18,7 @@
     "docker:down": "docker-compose down"
   },
   "devDependencies": {
-    "concurrently": "^10.0.3",
+    "concurrently": "^10.0.5",
     "typescript": "^6.0.3"
   }
 }
